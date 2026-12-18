@@ -1,0 +1,96 @@
+/* The broad capsule and round tablet come from the shapes in Aperion’s A. */
+.chapter-hero {
+  --chapter-navy: #1c2a63;
+  --chapter-blue: #0079bf;
+  --chapter-cyan: #6fccdd;
+  --chapter-yellow: #fff688;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 84px);
+  width: min(1370px, calc(100% - clamp(56px, 12vw, 176px)));
+  margin-inline: auto;
+  padding-block: clamp(40px, 4.7vw, 82px) clamp(52px, 6vw, 98px);
+  color: var(--chapter-navy);
+}
+.chapter-copy h1 {
+  font-size: clamp(3.7rem, 6.5vw, 6.65rem);
+  font-weight: 700;
+  line-height: 1.01;
+  letter-spacing: -.057em;
+  text-wrap: balance;
+}
+.chapter-contact .chapter-copy h1,
+.chapter-advisory .chapter-copy h1 {
+  font-size: clamp(2.85rem, 4.4vw, 4.65rem);
+  line-height: 1.025;
+}
+.chapter-copy p {
+  max-width: 39ch;
+  margin-top: clamp(17px, 1.8vw, 29px);
+  font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+  line-height: 1.5;
+}
+.chapter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 23px; }
+.chapter-art { position: relative; min-width: 0; isolation: isolate; margin: 0; }
+.chapter-frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.45;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chapter-cyan) 22%, white);
+}
+.chapter-frame img { width: 100%; height: 100%; object-fit: cover; }
+.chapter-about .chapter-frame { background: color-mix(in srgb, var(--chapter-cyan) 32%, white); }
+.chapter-about .chapter-frame img {
+  position: absolute;
+  left: 6%;
+  top: 5%;
+  width: 88%;
+  height: 137%;
+  object-fit: contain;
+  object-position: center top;
+}
+.chapter-what-we-do .chapter-frame img { object-position: 59% 55%; }
+.chapter-partners .chapter-frame img { object-position: 58% 45%; }
+.chapter-advisory .chapter-frame img { object-position: 58% 46%; }
+.chapter-contact .chapter-frame {
+  width: 83%;
+  max-width: 460px;
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.chapter-contact .chapter-frame img { object-position: 54% 26%; }
+.chapter-contact .chapter-art::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 22%;
+  aspect-ratio: 1;
+  right: 8%;
+  bottom: 0;
+  border-radius: 50%;
+  background: var(--chapter-yellow);
+}
+@media (max-width: 780px) {
+  .chapter-hero { width: calc(100% - 40px); gap: 26px; }
+  .chapter-copy h1 { font-size: clamp(2.7rem, 6.7vw, 3.8rem); }
+  .chapter-advisory .chapter-copy h1, .chapter-contact .chapter-copy h1 { font-size: clamp(2.15rem, 4.9vw, 3.2rem); }
+}
+@media (max-width: 650px) {
+  .chapter-hero {
+    grid-template-columns: 1fr;
+    width: calc(100% - 40px);
+    gap: clamp(24px, 5.8vw, 36px);
+    padding-block: 30px 46px;
+  }
+  .chapter-copy h1 { font-size: clamp(2.9rem, 10.5vw, 4rem); }
+  .chapter-advisory .chapter-copy h1, .chapter-contact .chapter-copy h1 { font-size: clamp(2.35rem, 8.7vw, 3.55rem); }
+  .chapter-copy p { margin-top: 14px; font-size: 1.08rem; }
+  .chapter-frame { aspect-ratio: 1.56; }
+  .chapter-art { max-width: 530px; width: 100%; justify-self: center; }
+  .chapter-contact .chapter-frame { width: 76%; max-width: 330px; }
+  .chapter-contact .chapter-art::after { right: 12%; }
+}

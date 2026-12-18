@@ -1,0 +1,131 @@
+:root {
+  --navy: #1c2a63;
+  --blue: #0079bf;
+  --cyan: #6fccdd;
+  --yellow: #fff688;
+  --canvas: white;
+  --ink: var(--navy);
+  --night: var(--navy);
+  --wash: color-mix(in srgb, var(--cyan) 8%, white);
+  --muted: color-mix(in srgb, var(--navy) 80%, white);
+  --line: rgb(28 42 99 / 18%);
+  font-family: Intelo, "DM Sans", Arial, sans-serif;
+}
+html { scroll-padding-top: 20px; }
+body { background: white; }
+button, input, select, textarea { font-family: inherit; }
+h1, h2 { letter-spacing: -.045em; }
+h3 { letter-spacing: -.028em; }
+body:not(.landing) .dock {
+  position: relative; inset: auto; padding: 18px max(6vw,calc((100vw - 1370px)/2));
+  min-height: 87px; border: 0; background: white; color: var(--navy); box-shadow: none;
+}
+body .dock .brand img, .landing .dock a.brand img, body .footer .brand img { width: auto; height: 50px; filter: none; }
+body:not(.landing) .dock-links a { color: var(--navy); }
+body:not(.landing) .dock-links a:hover, .dock-pill { background: var(--wash); }
+body:not(.landing) .dock-links [aria-current] { color: var(--navy); }
+body:not(.landing) .dock-links [aria-current] .dock-pill { background: color-mix(in srgb, var(--cyan) 30%, white); }
+body .button.primary { color: var(--navy); background: var(--yellow); }
+body .button.primary:hover { background: color-mix(in srgb, var(--yellow) 68%, white); }
+body .button.navy,.partner-action .landing-button { color: white; background: var(--navy); }
+body .button.navy:hover,.partner-action .landing-button:hover { background: var(--blue); }
+body .button.outline { border-color: var(--line); }
+body .footer {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: white; background: var(--navy); border: 0;
+}
+body .footer::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(40%,440px);
+  background: url('assets/brand-pattern.webp') right center / auto 100% repeat-x;
+  opacity: .42; mask-image: linear-gradient(90deg, transparent, black 80%);
+  pointer-events: none;
+}
+body .footer-inner { padding-block: 42px 22px; }
+body .footer p { color: white; border-color: rgb(255 255 255 / 24%); }
+body .footer :focus-visible,.cover :focus-visible,.landing .dock :focus-visible { outline-color: var(--yellow); }
+.landing .dock-links a:hover { color: white; }
+body:not(.landing) .chapter-copy h1 { font-weight: 400; }
+body:not(.landing) main { --brand-wash: var(--wash); }
+body:not(.landing) .chapter-about .chapter-frame { background: color-mix(in srgb, var(--cyan) 27%, white); }
+.landing {
+  --deep: var(--navy); --lemon: var(--yellow); --mist: var(--wash);
+  background: white; color: var(--navy);
+}
+.landing .cover {
+  color: white; background: linear-gradient(111deg, var(--navy) 23%, color-mix(in srgb,var(--navy) 72%,var(--blue)) 62%, var(--blue) 112%);
+  border-radius: 20px 20px clamp(48px,8vw,145px) 20px;
+}
+.landing .cover::before { display: none; }
+.cover-art {
+  position: absolute; z-index: -1; pointer-events: none;
+  right: 2%; top: 49%; width: 48%; max-width: 760px; aspect-ratio: 1.43;
+  transform: translateY(-50%);
+}
+.sculpture-capsule {
+  position: absolute; width: 86%; height: 39%; left: 0; top: 29%;
+  transform: rotate(-37deg); border-radius: 100vmax;
+  background:
+    linear-gradient(180deg,rgb(255 255 255 / 21%),transparent 18%,transparent 70%,rgb(28 42 99 / 30%)),
+    linear-gradient(90deg,color-mix(in srgb,var(--cyan) 35%,var(--blue)),var(--blue) 49.6%,var(--navy) 49.8%,var(--navy) 50.1%,color-mix(in srgb,var(--cyan) 80%,var(--blue)) 50.4%,var(--cyan));
+  box-shadow: inset 1px 2px 3px rgb(255 255 255 / 19%),inset 0 -6px 14px rgb(28 42 99 / 24%),0 24px 35px -21px rgb(28 42 99 / 88%);
+}
+.sculpture-tablet {
+  position: absolute; width: 37%; aspect-ratio: 1.1; right: 5%; bottom: 1%;
+  border-radius: 50%; transform: rotate(-24deg);
+  background:
+    linear-gradient(0deg,transparent 48.5%,rgb(28 42 99 / 31%) 49.2%,rgb(255 255 255 / 21%) 50.6%,transparent 51.4%),
+    linear-gradient(145deg,color-mix(in srgb,var(--cyan) 75%,white),color-mix(in srgb,var(--cyan) 70%,var(--blue)) 80%);
+  box-shadow: inset 0 2px 3px rgb(255 255 255 / 17%),0 7px 0 color-mix(in srgb,var(--cyan) 45%,var(--blue)),0 20px 30px -14px var(--navy);
+}
+.cover h1 { font-weight: 400; letter-spacing: -.05em; }
+.cover h1 em,.cover-copy p { color: white; }
+.cover-copy { position: relative; }
+.cover-links a { border-radius: 100px; background: rgb(255 255 255 / 93%); border: 0; color: var(--navy); }
+.cover-links a:hover { background: var(--cyan); }
+.cover-links svg,.service-symbol svg { color: var(--navy); }
+.feature-grid { align-items: stretch; gap: clamp(22px,3vw,52px); }
+.feature { border-radius: 0; background: transparent; }
+.feature-copy { padding: 8px 0 24px; }
+.feature h2, .service-heading h2, .partnership h2 { font-weight: 400; letter-spacing: -.035em; }
+.category { padding: 0; border: 0; border-radius: 0; display: inline-flex; align-items: center; gap: 9px; font-weight: 700; }
+.category::before {
+  content: ''; width: 17px; height: 7px; border-radius: 10px; background: var(--blue);
+}
+.team-image,.advisory-image { margin: 0; border-radius: 999px; }
+.team-image { background: color-mix(in srgb,var(--cyan) 21%,white); }
+.team-image img { object-fit: contain; height: 145%; object-position: center top; top: 3%; }
+.feature-experience {
+  border-radius: clamp(35px,5vw,85px) 16px clamp(35px,5vw,85px) 16px;
+  background: var(--cyan); color: var(--navy); padding: clamp(22px,2.4vw,38px);
+}
+.experience-mark { inset: 8% 6% auto auto; width: 52%; opacity: .115; background: url('assets/symbol-navy.png') center/contain no-repeat; mask: none; transform: none; }
+.experience-copy strong { font-weight: 300; }
+.since { border-color: rgb(28 42 99 / 27%); }
+.service-section { background: var(--mist); border-radius: clamp(45px,7vw,120px) 0; }
+.service-image { border-radius: 100vmax; }
+.service-symbol { top: auto; left: auto; right: 15%; bottom: 9%; background: var(--yellow); }
+.service-copy p,.partner-action p { color: var(--muted); }
+@media (max-width: 900px) {
+  .landing .dock-links a:hover { color: var(--navy); }
+  body:not(.landing) .dock { padding: 13px 24px; min-height: 76px; }
+  body:not(.landing) .dock-links { inset: calc(100% - 3px) 16px auto; }
+  body .menu-toggle { background: var(--wash); }
+  .cover-art { right: -2%; width: 49%; }
+}
+@media (max-width: 700px) {
+  .landing .cover { min-height: 655px; border-radius: 15px 15px 44px 15px; }
+  .cover-inner { padding-top: 279px; }
+  .cover-art { right: 6%; top: 81px; transform: none; width: min(71%,335px); aspect-ratio: 1.6; }
+  .feature { min-height: 0; }
+  .feature-copy { padding: 0 0 13px; }
+  .feature-experience { min-height: 290px; }
+  .experience-mark { width: 43%; }
+  .team-image,.advisory-image { min-height: 0; flex: none; aspect-ratio: 1.8; }
+  .feature-grid { gap: 36px; }
+  .service-section { border-radius: 40px 0; }
+  body:not(.landing) .dock { padding-inline: 20px; }
+}
+@media (max-width: 390px) {
+  .landing .cover { min-height: 620px; }
+  .cover-inner { padding-top: 240px; }
+}

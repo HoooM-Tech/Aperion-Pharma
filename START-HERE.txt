@@ -1,0 +1,60 @@
+APERION PHARMA LTD  /  DEVELOPER HANDOVER
+Site version 15  |  17 December 2026
+Reference site https://aperion-pharma-tau.vercel.app/
+
+DEPLOYMENT
+Extract this ZIP. The site folder is the entire web root and editable source.
+Upload its CONTENTS directly to the host's document root (often public_html).
+index.html must sit at the root. Preserve lowercase filenames and assets/.
+Keep this guide and SHA256SUMS.txt outside the public directory.
+
+Static HTML, CSS and JavaScript. No install, build, database, secrets or
+environment variables required. For static hosting select Other or Static,
+skip the build command and publish site/ (or . if deploying from inside it).
+Serve .html paths as files. No SPA fallback. Enable HTTPS.
+Local preview from the extracted directory
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+Open http://127.0.0.1:8000/
+
+SITE MAP
+index.html               Home
+advisory.html            Advisory, including #services and #why-aperion
+who-we-help.html         Who we help
+how-we-work.html         How we work
+about.html               About
+insights.html            Insights
+supply-capability.html   Supply capability
+contact.html             Contact and #enquiry
+privacy-policy.html      Privacy policy, effective 18 December 2026
+partners.html and what-we-do.html are legacy redirects. Keep both.
+
+MAINTENANCE
+advisory.css is the active stylesheet. Other CSS files are retained for
+parity with the production release. site.js handles navigation and forms.
+Shared navigation, footer and SEO metadata live in the individual HTML files.
+assets/ includes logos, favicon, masks, photography, DM Sans and its license.
+Intelo is referenced locally. Hosting Intelo requires licensed webfont files.
+Keep the DM Sans fallback and its licence.
+
+CONTACT AND PRIVACY
+The enquiry form opens a mailto draft to info@aperionpharma.com. The visitor
+must send it. No backend, CRM tracking or automatic confirmation is active.
+The role query parameter preselects the audience. Other sets a separate
+subject for supply or other enquiries. All drafts use the same inbox.
+If enabling direct submissions, confirm recipients, validate server-side,
+separate advisory and supply routing, protect against spam and display
+the receipt confirmation only after a successful submission. Keep secrets
+server-side. No optional analytics are integrated. Review cookie preferences
+and consent before adding tracking.
+
+LAUNCH CHECKS
+1. Test on a staging URL first. Check all nine pages, old links, mobile menu,
+   CTA links, images, fonts, policy links and email draft behaviour.
+2. Obtain domain and hosting access separately. This package contains no
+   credentials or domain ownership. Back up any existing website and DNS.
+3. Attach the approved domain and www hostname. Use the host's DNS targets.
+   Preserve email records including MX, SPF, DKIM and DMARC.
+4. Verify TLS, choose a canonical hostname, check redirects and retest.
+   Keep the prior deployment available until sign-off.
+5. To verify the extracted files on Linux, run from the extracted directory
+   sha256sum -c SHA256SUMS.txt
